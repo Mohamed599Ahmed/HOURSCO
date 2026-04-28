@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORUS Secure Access</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #0a1f44, #000);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+.logo {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #00b4d8;
+    font-weight: bold;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: none;
+    background: #e63946;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c1121f;
+}
+
+#error {
+    color: #ff6b6b;
+    margin-top: 10px;
+    display: none;
+}
+
+#content {
+    display: none;
+    text-align: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box" id="login">
+    <div class="logo">HORUS</div>
+    <h3>صفحة محمية</h3>
+    <p>من فضلك ادخل كلمة السر</p>
+    
+    <input type="password" id="pass" placeholder="••••••">
+    <button onclick="check()">دخول</button>
+
+    <div id="error">كلمة السر غير صحيحة</div>
+</div>
+
+<div class="box" id="content">
+    <h2>تم الدخول بنجاح 👌</h2>
+    <p>اهلا بيك في المحتوى الخاص</p>
+
+    <!-- 🔥 حط هنا المحتوى -->
+    <a href="https://your-link.com" target="_blank">اضغط لعرض المنتج</a>
+</div>
+
+<script>
+let attempts = 0;
+
+function check() {
+    let password = document.getElementById("pass").value;
+
+    if(password === "1234") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+    } else {
+        attempts++;
+        document.getElementById("error").style.display = "block";
+
+        if(attempts >= 3){
+            alert("تم قفل الصفحة بعد محاولات خاطئة");
+            document.querySelector("button").disabled = true;
+        }
+    }
+}
+</script>
+
+</body>
+</html>
